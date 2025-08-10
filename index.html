@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sampai kamu kembali</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('kenangan.jpg') no-repeat center center/cover;
+      color: #f5f5f5;
+      line-height: 1.8;
+      padding: 20px;
+      overflow-y: scroll;
+    }
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+      white-space: pre-wrap;
+      animation: fadeIn 2s ease forwards;
+    }
+    h1 {
+      text-align: center;
+      color: #ffb6c1;
+      font-weight: 500;
+      margin-bottom: 25px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffb6c1;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff99aa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay gelap di atas background -->
+  <div class="overlay"></div>
+
+  <!-- Musik otomatis -->
+  <audio autoplay loop controls>
+  <source src="cardigan.mp3" type="audio/mpeg">
+  Browser kamu tidak mendukung audio.
+</audio>
+
+  <div class="container">
+    <h1>sampai kamu kembali</h1>
+    <div id="story"></div>
+  </div>
+
+  <script>
+    const text = `hujan sore itu turun pelan, kayak ngerti aja apa yang aku rasain. udara dingin, jalanan basah, dan suara rintik hujan bikin semuanya terasa makin sepi. aku jalan pelan sambil liatin layar hp, dan seperti biasa… foto itu muncul lagi. wajahnya, senyumnya, matanya… semuanya masih sama indahnya. tapi sekarang, semua itu cuma bisa aku tatap, nggak bisa aku sentuh. setiap kali aku liat foto itu, entah kenapa ribuan air mata jatuh begitu aja, kayak hati ini nggak mau berhenti nginget dia.
+
+aku inget banget kenangan kita di kelas. kita sering main bareng, ketawa-ketawa kayak dunia cuma milik berdua. aku kadang sengaja godain dia sampe dia cemberut, terus diem. waktu itu aku pikir lucu, nggak nyadar kalau kadang aku bikin dia nggak mood. tapi sekarang, aku nyesel banget. pengen rasanya balik ke masa itu, minta maaf sambil ketawa bareng lagi.
+
+dulu kita juga sering chetan, pake panggilan sayang yang cuma kita berdua yang ngerti artinya. tiap nada notifikasi masuk, aku langsung senyum, karena hampir selalu dari dia. kadang obrolannya nggak penting, cuma nanya udah makan atau belum, tapi rasanya hangat banget. kayak ada orang yang bener-bener mikirin aku tanpa alasan.
+
+dia orangnya baik, terlalu baik malah. dia punya cara sendiri buat bikin hari-hariku penuh warna. aku inget waktu kita duduk di warung kopi pinggir jalan, cuma pesan dua gelas kopi hitam dan gorengan yang kita bagi berdua. dia ketawa waktu aku keceplosan ngomong hal bodoh, dan tawa itu… rasanya lebih manis dari semua kopi yang pernah aku minum.
+
+aku juga inget, waktu kita jalan malem-malem cuma buat beli mie instan di warung. dia pake jaket kebesaran punyaku, tangannya dingin, dan dia nyelipin tangannya ke saku jaket biar hangat. aku liat dia waktu itu… dan dalam hati aku janji, aku nggak akan pernah bikin dia sedih. tapi nyatanya… aku gagal.
+
+aku nyakitin dia. bukan karena aku nggak cinta, tapi justru karena aku terlalu cinta sampai tanpa sadar bikin dia terluka. aku nggak ngerti kenapa mulutku waktu itu nggak bisa berhenti ngomong hal yang bikin dia kecewa. dan sekarang… semua janji itu cuma tinggal janji.
+
+sejak dia pergi, hidupku kayak kehilangan warna. makan nggak enak, tidur nggak nyenyak, dan setiap pagi rasanya hampa. malam-malamku cuma diisi sama bayangan masa lalu. aku sering nyalahin diri sendiri, mikir “andai aja aku bisa balik ke masa itu…” aku cuma mau genggam tangannya lagi, liat matanya lagi, dan bilang kalau dia rumahku.
+
+aku tau, sekarang dia bukan milikku lagi. mungkin ada orang lain yang bikin dia senyum, yang nemenin dia saat dingin, yang dengerin ceritanya sebelum tidur. tapi hatiku nggak mau percaya. hatiku masih percaya dia bakal balik. bukan karena aku nggak mau ngelepasin, tapi karena aku tau, cintaku tulus. aku nggak nyari pengganti, karena yang aku mau cuma dia… selalu dia.
+
+orang-orang bilang, waktu bakal nyembuhin. tapi aku nggak mau sembuh kalo artinya melupain. aku pilih buat tetep inget, tetep nunggu, tetep berharap, meski sakitnya kadang bikin napas sesek. karena di hatiku yang paling dalam, aku yakin… kalau dia balik, aku bakal jaga dia sepenuh hidupku, dan nggak akan pernah bikin dia ngerasain sakit lagi.
+
+sampe hari itu datang, aku bakal tetep natap fotonya, meski air mataku jatuh berkali-kali. karena meski dunia bisa ambil dia dari aku, dunia nggak akan pernah bisa ambil cintaku buat dia.`;
+
+    let i = 0;
+    const speed = 30;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("story").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+    window.onload = typeWriter;
+  </script>
+
+</body>
+</html>
